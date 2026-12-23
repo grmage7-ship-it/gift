@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>نوّر نجومنا</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #16132b 0%, #2c1e4a 100%);
+      color: #ffffff;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      user-select: none;
+      overflow-x: hidden;
+    }
+
+    /* 1. شاشة الباسورد */
+    #login-screen {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 15px;
+      padding: 20px;
+    }
+    #login-screen h2 { font-weight: normal; margin-bottom: 5px; }
+    #pass-input {
+      padding: 12px 20px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      border: 2px solid #ffd54f;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      text-align: center;
+      outline: none;
+      width: 220px;
+      direction: ltr;
+    }
+    #pass-input::placeholder { color: #bbb; direction: rtl; }
+    #login-btn, #next-btn {
+      padding: 10px 35px;
+      font-size: 1.1rem;
+      border-radius: 25px;
+      border: none;
+      background: #ffd54f;
+      color: #16132b;
+      font-weight: bold;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    #login-btn:hover, #next-btn:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 15px #ffca28;
+    }
+    #error-msg { color: #ff6b6b; font-size: 0.95rem; min-height: 20px; }
+
+    /* 2. شاشة النجوم */
+    #main-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    h1 { font-size: 2rem; margin-bottom: 10px; font-weight: normal; }
+    .counter { font-size: 1.2rem; margin-bottom: 25px; opacity: 0.9; }
+    .heart-box {
+      position: relative;
+      width: 300px;
+      height: 260px;
+    }
+    .star {
+      position: absolute;
+      font-size: 32px;
+      color: #555166;
+      cursor: pointer;
+      transition: transform 0.2s, color 0.3s, text-shadow 0.3s;
+    }
+    .star.lit {
+      color: #ffd54f;
+      text-shadow: 0 0 15px #ffca28;
+      transform: scale(1.15);
+    }
+    .message {
+      margin-top: 30px;
+      font-size: 1.25rem;
+      padding: 0 20px;
+      min-height: 55px;
+      line-height: 1.6;
+    }
+    #next-btn {
+      display: none;
+      margin-top: 15px;
+      animation: fadeIn 0.8s ease;
+    }
+
+    /* 3. شاشة قلب الصور */
+    #photos-screen {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      animation: fadeIn 1s ease;
+    }
+    .photo-heart {
+      position: relative;
+      width: 330px;
+      height: 310px;
+      margin: 20px 0;
+    }
+    .photo-heart img {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      object-fit: cover;
+      border-radius: 50%;
+      border: 2px solid #ffd54f;
+      box-shadow: 0 0 12px rgba(255, 213, 79, 0.5);
+      transition: transform 0.3s ease, z-index 0.3s;
+    }
+    .photo-heart img:hover {
+      transform: scale(1.5);
+      z-index: 10;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- شاشة الباسورد -->
+  <div id="login-screen">
+    <h2>اكتب الباسورد عشان تدخل ✨</h2>
+    <input type="password" id="pass-input" placeholder="الباسورد هنا...">
+    <button id="login-btn" onclick="checkPass()">دخول</button>
+    <div id="error-msg"></div>
+  </div>
+
+  <!-- شاشة النجوم -->
+  <div id="main-screen">
+    <h1>نوّر نجومنا</h1>
+    <div class="counter"><span id="count">0</span> من 10</div>
+    <div class="heart-box" id="box"></div>
+    <div class="message" id="msg">اضغط على النجوم لتنير</div>
+    <button id="next-btn" onclick="showPhotos()">شوف مفاجأتنا ❤️</button>
+  </div>
+
+  <!-- شاشة قلب الصور -->
+  <div id="photos-screen">
+    <h1>أحلى ذكرياتنا ✨</h1>
+    <div class="photo-heart" id="photo-box">
+      <img src="1.jpg" style="top: 15px; left: 65px;" alt="صورة 1">
+      <img src="2.jpg" style="top: 15px; left: 205px;" alt="صورة 2">
+      <img src="3.jpg" style="top: 45px; left: 10px;" alt="صورة 3">
+      <img src="4.jpg" style="top: 55px; left: 136px;" alt="صورة 4">
+      <img src="5.jpg" style="top: 45px; left: 260px;" alt="صورة 5">
+      <img src="6.jpg" style="top: 110px; left: 5px;" alt="صورة 6">
+      <img src="7.jpg" style="top: 110px; left: 265px;" alt="صورة 7">
+      <img src="8.jpg" style="top: 175px; left: 50px;" alt="صورة 8">
+      <img src="9.jpg" style="top: 175px; left: 220px;" alt="صورة 9">
+      <img src="10.jpg" style="top: 235px; left: 136px;" alt="صورة 10">
+    </div>
+    <div class="message">كل صورة هنا ليها حكاية حلوة معاك ❤️</div>
+  </div>
+
+  <script>
+    const CORRECT_PASS = "2026_5_1";
+
+    const messages = [
+      "لسه فاكر أول يوم حبيتك فيه ولسه فاكر أول دقة قلب",
+      "من يومها والدنيا كلها بقت أحلى بوجودك جنبي",
+      "لسه بفرح لما اسمك يظهر على موبايلي كأنه أول مرة",
+      "ضحكتك هي أكتر حاجة بتخطف قلبي وتهون أي تعب",
+      "كل تفصيلة فيك بتخليني أحبك أكتر من اليوم اللي قبله",
+      "وجودك في حياتي هو أحلى صدفة وأجمل نعمة",
+      "مهما عدى وقت، مكانتك جوايا عمرها ما بتتغير",
+      "إنت الأمان والراحة اللي كنت بدور عليهم دايماً",
+      "كل نجمة بتنور هنا بتحكي قد إيه إنت غالي عندي",
+      "ومعاك قلبي اكتمل.. بحبك النهاردة وكل يوم ❤️"
+    ];
+
+    function checkPass() {
+      const input = document.getElementById('pass-input').value;
+      const error = document.getElementById('error-msg');
+      
+      if (input === CORRECT_PASS) {
+        document.getElementById('login-screen').style.display = 'none';
+        document.getElementById('main-screen').style.display = 'flex';
+      } else {
+        error.textContent = "الباسورد غلط، جرب تاني!";
+      }
+    }
+
+    document.getElementById('pass-input').addEventListener('keypress', function(e) {
+      if (e.key === 'Enter') checkPass();
+    });
+
+    const positions = [
+      { top: 10, left: 60 },  { top: 10, left: 205 },
+      { top: 35, left: 10 },  { top: 45, left: 132 }, { top: 35, left: 255 },
+      { top: 90, left: 5 },   { top: 90, left: 260 },
+      { top: 150, left: 45 }, { top: 150, left: 220 },
+      { top: 210, left: 132 }
+    ];
+
+    const box = document.getElementById('box');
+    const countEl = document.getElementById('count');
+    const msgEl = document.getElementById('msg');
+    const nextBtn = document.getElementById('next-btn');
+    let litCount = 0;
+
+    positions.forEach(pos => {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.innerHTML = '★';
+      star.style.top = pos.top + 'px';
+      star.style.left = pos.left + 'px';
+
+      star.onclick = () => {
+        if (!star.classList.contains('lit')) {
+          star.classList.add('lit');
+          msgEl.textContent = messages[litCount];
+          litCount++;
+          countEl.textContent = litCount;
+          if (litCount === 10) {
+            nextBtn.style.display = 'inline-block';
+          }
+        }
+      };
+      box.appendChild(star);
+    });
+
+    function showPhotos() {
+      document.getElementById('main-screen').style.display = 'none';
+      document.getElementById('photos-screen').style.display = 'flex';
+    }
+  </script>
+
+</body>
+</html>
